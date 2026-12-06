@@ -6,6 +6,7 @@
     cargo-show-asm
     cargo-bloat
     gcc-arm-embedded
+    just
   ];
 
   languages.rust = {

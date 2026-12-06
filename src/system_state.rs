@@ -30,11 +30,11 @@ static STATE: embassy_sync::blocking_mutex::Mutex<
 > = embassy_sync::blocking_mutex::Mutex::new(SystemState::DEFAULT);
 
 pub fn read_state<T>(f: impl for<'a> FnOnce(&'a SystemState) -> T) -> T {
-    STATE.lock(f)
+    STATE.lock(|s| f(s))
 }
 
 fn update_state<T>(f: impl for<'a> FnOnce(&'a mut SystemState) -> T) -> T {
-    unsafe { STATE.lock_mut(f) }
+    STATE.lock(f)
 }
 
 pub static CAN_MESSAGES: embassy_sync::channel::Channel<

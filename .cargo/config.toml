@@ -10,6 +10,7 @@ rustflags = [
   # See https://github.com/rust-embedded/cortex-m-quickstart/pull/95
   "-C", "link-arg=--nmagic",
   "-C", "linker-plugin-lto",
+  "-C", "force-frame-pointers=off",
   # "-C", "force-frame-pointers=yes",
   # "-C", "force-unwind-tables=yes",
   # Enabling these reduces code size by 1k or so

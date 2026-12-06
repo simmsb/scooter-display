@@ -31,46 +31,40 @@ macro_rules! saved_item {
 
                 fn take_if_changed_and_timedout() -> Option<Self> {
                     let now = Instant::now();
-                    unsafe {
-                        $name.lock_mut(|s| {
-                            let (x, v, t) = s.as_mut()?;
+                    $name.lock(|s| {
+                        let (x, v, t) = s.as_mut()?;
 
-                            if *v && (now > *t) {
-                                *v = false;
-                                return Some(x.clone());
-                            }
+                        if *v && (now > *t) {
+                            *v = false;
+                            return Some(x.clone());
+                        }
 
-                            None
-                        })
-                    }
+                        None
+                    })
                 }
 
                 fn mark_unchanged() {
-                    unsafe {
-                        $name.lock_mut(|s| {
-                            if let Some((_, v, _)) = s.as_mut() {
-                                *v = false;
-                            };
-                        })
-                    }
+                    $name.lock(|s| {
+                        if let Some((_, v, _)) = s.as_mut() {
+                            *v = false;
+                        };
+                    })
                 }
 
                 fn update_stored(val: Self) {
                     let now = Instant::now();
                     let t = now.saturating_add(Duration::from_secs($timeout));
-                    unsafe {
-                        $name.lock_mut(|s| {
-                            if let Some((prev, prev_changed, prev_t)) = s.as_mut() {
-                                if &val != prev {
-                                    *prev_changed = true;
-                                    *prev = val;
-                                    *prev_t = if *prev_t < now { t } else { *prev_t };
-                                }
-                            } else {
-                                *s = Some((val, true, t));
+                    $name.lock(|s| {
+                        if let Some((prev, prev_changed, prev_t)) = s.as_mut() {
+                            if &val != prev {
+                                *prev_changed = true;
+                                *prev = val;
+                                *prev_t = if *prev_t < now { t } else { *prev_t };
                             }
-                        })
-                    }
+                        } else {
+                            *s = Some((val, true, t));
+                        }
+                    });
                     [<WAKER_ $name>].wake();
                 }
 

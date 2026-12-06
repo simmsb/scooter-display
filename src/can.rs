@@ -64,9 +64,7 @@ async fn can_rx_(mut rx: CanRx<'static>) {
         };
 
         let now = Instant::now();
-        unsafe {
-            LAST_SEEN_CAN_MESSAGE.lock_mut(|t| *t = now);
-        }
+        LAST_SEEN_CAN_MESSAGE.lock(|t| *t = now);
 
         errors = 0;
 

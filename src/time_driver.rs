@@ -9,7 +9,7 @@ use at32f4xx_hal::{
     pac::{NVIC, TMR1},
 };
 use critical_section::CriticalSection;
-use embassy_sync::blocking_mutex::{Mutex, raw::CriticalSectionRawMutex};
+use critical_section::Mutex;
 use embassy_time_driver::{Driver, TICK_HZ};
 use embassy_time_queue_utils::Queue;
 
@@ -33,13 +33,13 @@ const CC_INTR: interrupt = at32f4xx_hal::interrupt::TMR1_CH;
 
 struct TmrDriver {
     period: AtomicU32,
-    alarm: Mutex<CriticalSectionRawMutex, AlarmState>,
-    queue: Mutex<CriticalSectionRawMutex, RefCell<Queue>>,
+    alarm: Mutex<AlarmState>,
+    queue: Mutex<RefCell<Queue>>,
 }
 
 embassy_time_driver::time_driver_impl!(static DRIVER: TmrDriver = TmrDriver {
     period: AtomicU32::new(0),
-    alarm: Mutex::const_new(CriticalSectionRawMutex::new(), AlarmState::new()),
+    alarm: Mutex::new(AlarmState::new()),
     queue: Mutex::new(RefCell::new(Queue::new()))
 });
 

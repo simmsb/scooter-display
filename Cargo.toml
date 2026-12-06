@@ -18,24 +18,24 @@ required-features = ["sim"]
 [dependencies]
 # at32f4xx-hal = { path = "../at32f4xx-hal", features = ["at32f415", "defmt"] }
 at32f4xx-hal = { git = "https://github.com/simmsb/at32f4xx-hal", features = ["at32f415", "defmt"], optional = true }
-cortex-m-rt = { version = "0.7.6", features = ["set-sp", "set-vtor"], optional = true }
+cortex-m-rt = { version = "0.7.7", features = ["set-sp", "set-vtor"], optional = true }
 # defmt-rtt = { version = "1.1.0", features = ["disable-blocking-mode"] }
-defmt-rtt = { version = "1.3.0", features = [] }
+defmt-rtt = { version = "1.3.1", features = [] }
 panic-probe = { version = "1.0.0", features = ["defmt", "print-defmt"], optional = true }
-defmt = "1.1.1"
-cortex-m = { version = "0.7.9", features = ["inline-asm", "linker-plugin-lto", "critical-section-single-core"], optional = true }
+defmt = "1.2.0"
+cortex-m = { version = "0.7.10", features = ["inline-asm", "linker-plugin-lto", "critical-section-single-core"], optional = true }
 mipidsi = "0.10.0"
 embedded-graphics = "0.8.2"
 embassy-time-driver = { version = "0.2.2" }
 embassy-sync = "0.8.0"
 embassy-time-queue-utils = "0.3.2"
 critical-section = "1.2.0"
-fugit = "0.5.0"
+fugit = "0.6.0"
 embassy-executor = { version = "0.10.0", features = ["defmt", "platform-cortex-m", "executor-thread", "executor-interrupt", "embassy-time-driver", "nightly"] }
 static_cell = { version = "2.1.1", features = ["nightly"] }
 embassy-time = { version = "0.5.1", features = ["defmt", "defmt-timestamp-uptime", "tick-hz-32_000"] }
 buoyant = { git = "https://github.com/simmsb/buoyant", version = "0.7.0-alpha.3", branch = "simmsb/buoyant-with-diffing" }
-heapless = { version = "0.9.3", features = ["defmt", "ufmt"] }
+heapless = { version = "0.9.4", features = ["defmt", "ufmt"] }
 glyphr = { version = "0.5.1", default-features = false, git = "https://github.com/simmsb/glyphr" }
 embedded-io-async = { version = "0.7.0", features = ["defmt"] }
 embedded-hal-nb = "1.0.0"
@@ -48,18 +48,18 @@ butt-head = { version = "0.2.0", features = ["defmt"] }
 strum = { version = "0.28.0", default-features = false, features = ["derive"] }
 chrono = { version = "0.4.45", default-features = false, features = ["defmt"] }
 once_cell = { version = "1.21.4", default-features = false, features = ["critical-section", "portable-atomic"] }
-pin-project-lite = "0.2.17"
-embedded-storage-async = "0.4.1"
+pin-project-lite = "0.2.19"
+embedded-storage-async = "0.4.2"
 dummy-pin = "1.0.0"
 derive-enum-rotate = { git = "https://github.com/simmsb/derive-enum-rotate", version = "0.1.0" }
-embedded-storage = "0.3.1"
-sequential-storage = { version = "8.0.1", default-features = false, features = ["defmt", "postcard"] }
+embedded-storage = "0.3.2"
+sequential-storage = { version = "8.0.2", default-features = false, features = ["defmt", "postcard"] }
 paste = "1.0.15"
 itertools = { version = "0.15.0", default-features = false }
-postcard = { version = "1.1.3", default-features = false, features = ["defmt", "postcard-derive", "experimental-derive"] }
+postcard = { version = "1.2.0", default-features = false, features = ["defmt", "postcard-derive", "experimental-derive"] }
 serde = { version = "1.0.229", default-features = false, features = ["derive"] }
 ufmt = { version = "0.2.0", default-features = false }
-eframe = { version = "0.36", optional = true }
+eframe = { version = "0.38", optional = true }
 embedded-graphics-simulator = { version = "0.8", optional = true, default-features = false }
 material-colors = { git = "https://github.com/Aiving/material-colors", version = "0.5.0", optional = true }
 kfilter = "0.5.1"
