@@ -406,7 +406,7 @@ dependencies = [
  "embedded-io",
  "embedded-io-async",
  "embedded-storage",
- "fugit 0.3.9",
+ "fugit",
  "fugit-timer",
  "nb 1.1.0",
  "paste",
@@ -1176,15 +1176,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d8b14ccef22fc6f5a8f4d7d768562a182c04ce9a3b3157b91390b52ddfdf1a76"
 
 [[package]]
-name = "dummy-pin"
-version = "1.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0c38a4cc2cb15bb5c6105aa0ff207c478741add66acc8b42df637d7c2f9ba252"
-dependencies = [
- "embedded-hal 1.0.0",
-]
-
-[[package]]
 name = "ecolor"
 version = "0.38.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1875,21 +1866,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "fugit"
-version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "60ee0e9ed8a394868ee05cde8705cbd8dbfc95f88e14a57134323e799bd3912a"
-dependencies = [
- "gcd",
-]
-
-[[package]]
 name = "fugit-timer"
 version = "0.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d9607bfc4c388f9d629704f56ede4a007546cad417b3bcd6fc7c87dc7edce04a"
 dependencies = [
- "fugit 0.3.9",
+ "fugit",
  "nb 1.1.0",
 ]
 
@@ -3373,15 +3355,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "panic-reset"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6cf1ff2a5b1a478dd94572aa43476b6630e72071cbd016985003ad3903a3a4f5"
-dependencies = [
- "cortex-m",
-]
-
-[[package]]
 name = "parking"
 version = "2.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3944,7 +3917,6 @@ dependencies = [
  "defmt-rtt",
  "deku",
  "derive-enum-rotate",
- "dummy-pin",
  "eframe",
  "embassy-executor",
  "embassy-futures",
@@ -3958,7 +3930,6 @@ dependencies = [
  "embedded-io-async",
  "embedded-storage",
  "embedded-storage-async",
- "fugit 0.6.0",
  "glyphr",
  "heapless 0.9.4",
  "itertools 0.15.0",
@@ -3969,7 +3940,6 @@ dependencies = [
  "no-std-moving-average",
  "once_cell",
  "panic-probe",
- "panic-reset",
  "paste",
  "pin-project-lite",
  "postcard",

@@ -805,8 +805,8 @@ mod test {
         );
         assert_eq!(buf, [0x00, 0xa5, 0x00, 0x5a, 0x64, 0, 0, 2]);
 
-        deser_roundtrip(&mut buf, &DisplaySpeedMode::immobile(4));
-        assert_eq!(buf, [0x00, 0x5a, 0x00, 0x5a, 0x64, 0, 0x64, 4]);
+        deser_roundtrip(&mut buf, &DisplaySpeedMode::immobile());
+        assert_eq!(buf, [0x00, 0x5a, 0x00, 0x5a, 0x64, 0, 0x64, 0]);
 
         deser_roundtrip(&mut buf, &DisplaySpeedMode::shutdown());
         assert_eq!(buf, [0x00, 0x5a, 0x00, 0xa5, 0x64, 0, 0x64, 0]);
